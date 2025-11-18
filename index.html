@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="BookScout - Personal Reading Library Manager for discovering and organizing books">
+    <title>BookScout - Personal Reading Library Manager</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- Header Section -->
+    <header class="header">
+        <div class="container">
+            <h1 class="app-title">BookScout - Personal Reading Library Manager</h1>
+            <p class="app-subtitle">Discover, organize, and track your reading journey with the Open Library</p>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Search Interface Section -->
+            <section class="search-section">
+                <h2 class="section-title">Search Books</h2>
+                <div class="search-bar">
+                    <input 
+                        type="text" 
+                        id="searchInput" 
+                        class="search-input" 
+                        placeholder="Search by title, author, ISBN, or keyword..."
+                        aria-label="Search for books"
+                    >
+                    <button id="searchBtn" class="btn btn-primary">Search</button>
+                </div>
+                <div class="search-options">
+                    <div class="form-group">
+                        <label for="searchType">Search Type:</label>
+                        <select id="searchType" class="form-select">
+                            <option value="all">All Fields</option>
+                            <option value="title">Title</option>
+                            <option value="author">Author</option>
+                            <option value="isbn">ISBN</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="sortBy">Sort By:</label>
+                        <select id="sortBy" class="form-select">
+                            <option value="relevance">Relevance</option>
+                            <option value="new">Newest First</option>
+                            <option value="old">Oldest First</option>
+                            <option value="rating">Rating</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="limitResults">Results per page:</label>
+                        <input 
+                            type="number" 
+                            id="limitResults" 
+                            class="form-input" 
+                            value="20" 
+                            min="10" 
+                            max="100"
+                        >
+                    </div>
+                </div>
+            </section>
+
+            <!-- Genre Browsing Section -->
+            <section class="genre-section">
+                <h2 class="section-title">Browse by Genre</h2>
+                <div class="genre-buttons">
+                    <button class="genre-btn" data-genre="science_fiction">Science Fiction</button>
+                    <button class="genre-btn" data-genre="fantasy">Fantasy</button>
+                    <button class="genre-btn" data-genre="mystery">Mystery</button>
+                    <button class="genre-btn" data-genre="romance">Romance</button>
+                    <button class="genre-btn" data-genre="thriller">Thriller</button>
+                    <button class="genre-btn" data-genre="history">History</button>
+                    <button class="genre-btn" data-genre="biography">Biography</button>
+                    <button class="genre-btn" data-genre="self_help">Self Help</button>
+                    <button class="genre-btn" data-genre="horror">Horror</button>
+                    <button class="genre-btn" data-genre="poetry">Poetry</button>
+                </div>
+            </section>
+
+            <!-- Filter Panel -->
+            <section class="filter-section">
+                <h2 class="section-title">Filter Results</h2>
+                <div class="filter-panel">
+                    <div class="form-group">
+                        <label for="yearFrom">Year From:</label>
+                        <input type="number" id="yearFrom" class="form-input" placeholder="e.g., 2000">
+                    </div>
+                    <div class="form-group">
+                        <label for="yearTo">Year To:</label>
+                        <input type="number" id="yearTo" class="form-input" placeholder="e.g., 2024">
+                    </div>
+                    <div class="form-group">
+                        <label for="pageCountFilter">Page Count:</label>
+                        <select id="pageCountFilter" class="form-select">
+                            <option value="">Any</option>
+                            <option value="0-100">0-100 pages</option>
+                            <option value="100-300">100-300 pages</option>
+                            <option value="300-500">300-500 pages</option>
+                            <option value="500+">500+ pages</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="subjectFilter">Subjects:</label>
+                        <select id="subjectFilter" class="form-select" multiple size="3">
+                            <!-- Options will be populated dynamically -->
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="languageFilter">Language:</label>
+                        <select id="languageFilter" class="form-select">
+                            <option value="">All</option>
+                            <option value="eng">English</option>
+                            <option value="spa">Spanish</option>
+                            <option value="fra">French</option>
+                            <option value="ger">German</option>
+                        </select>
+                    </div>
+                    <div class="filter-actions">
+                        <button id="applyFilters" class="btn btn-primary">Apply Filters</button>
+                        <button id="resetFilters" class="btn btn-secondary">Reset Filters</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Statistics Panel -->
+            <section class="statistics-section">
+                <h2 class="section-title">Statistics</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3>Want to Read</h3>
+                        <p id="statWantToRead" class="stat-value">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Currently Reading</h3>
+                        <p id="statCurrentlyReading" class="stat-value">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Finished</h3>
+                        <p id="statFinished" class="stat-value">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Total Books</h3>
+                        <p id="statTotalBooks" class="stat-value">0</p>
+                    </div>
+                </div>
+                <div class="search-stats">
+                    <p><strong>Search Results:</strong> <span id="statSearchTotal">0</span></p>
+                    <p><strong>Filtered:</strong> <span id="statFiltered">0</span></p>
+                    <p><strong>Avg Pages:</strong> <span id="statAvgPages">-</span></p>
+                    <p><strong>Avg Year:</strong> <span id="statAvgYear">-</span></p>
+                    <p><strong>Common Subject:</strong> <span id="statCommonSubject">-</span></p>
+                </div>
+            </section>
+
+            <!-- Export and Comparison Controls -->
+            <section class="controls-section">
+                <div class="export-controls">
+                    <h3>Export Reading Lists</h3>
+                    <button id="exportJSON" class="btn btn-secondary">Export as JSON</button>
+                    <button id="exportCSV" class="btn btn-secondary">Export as CSV</button>
+                </div>
+                <div class="comparison-controls">
+                    <button id="compareBtn" class="btn btn-primary" disabled>
+                        Compare <span id="compareCount">(0/3)</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Results Container -->
+            <section class="results-section">
+                <h2 class="section-title">Results</h2>
+                <div id="resultsContainer" class="results-grid">
+                    <!-- Book cards will be dynamically inserted here -->
+                </div>
+            </section>
+
+            <!-- Pagination Container -->
+            <div id="paginationContainer" class="pagination">
+                <!-- Pagination controls will be dynamically inserted here -->
+            </div>
+        </div>
+    </main>
+
+    <!-- Loading Spinner -->
+    <div id="loadingSpinner" class="loading-spinner" style="display: none;">
+        <div class="spinner"></div>
+        <p>Loading...</p>
+    </div>
+
+    <!-- Error Message -->
+    <div id="errorMessage" class="error-message" style="display: none;">
+        <!-- Error text will be inserted here -->
+    </div>
+
+    <!-- Book Detail Modal -->
+    <div id="bookDetailModal" class="modal" style="display: none;">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <button class="modal-close" aria-label="Close modal">&times;</button>
+            <div class="book-detail">
+                <div class="book-detail-sidebar">
+                    <img id="detailCover" src="" alt="Book cover" class="detail-cover">
+                </div>
+                <div class="book-detail-main">
+                    <h2 id="detailTitle" class="detail-title"></h2>
+                    <p id="detailAuthor" class="detail-author"></p>
+                    <div class="detail-meta">
+                        <p><strong>Year:</strong> <span id="detailYear"></span></p>
+                        <p><strong>Pages:</strong> <span id="detailPages"></span></p>
+                        <p><strong>Editions:</strong> <span id="detailEditions"></span></p>
+                    </div>
+                    <div class="detail-description">
+                        <h3>Description</h3>
+                        <p id="detailDescription">Loading description...</p>
+                    </div>
+                    <div class="detail-subjects">
+                        <h3>Subjects</h3>
+                        <div id="detailSubjects" class="subject-tags">
+                            <!-- Subject tags will be inserted here -->
+                        </div>
+                    </div>
+                    <div class="detail-actions">
+                        <select id="detailAddToList" class="form-select">
+                            <option value="">Add to List...</option>
+                            <option value="wantToRead">Want to Read</option>
+                            <option value="currentlyReading">Currently Reading</option>
+                            <option value="finished">Finished</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Comparison Modal -->
+    <div id="comparisonModal" class="modal" style="display: none;">
+        <div class="modal-overlay"></div>
+        <div class="modal-content modal-wide">
+            <button class="modal-close" aria-label="Close modal">&times;</button>
+            <h2>Book Comparison</h2>
+            <div class="comparison-table-wrapper">
+                <table id="comparisonTable" class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>Property</th>
+                            <th>Book 1</th>
+                            <th>Book 2</th>
+                            <th>Book 3</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Cover</strong></td>
+                            <td id="compare-cover-0"></td>
+                            <td id="compare-cover-1"></td>
+                            <td id="compare-cover-2"></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Title</strong></td>
+                            <td id="compare-title-0"></td>
+                            <td id="compare-title-1"></td>
+                            <td id="compare-title-2"></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Author</strong></td>
+                            <td id="compare-author-0"></td>
+                            <td id="compare-author-1"></td>
+                            <td id="compare-author-2"></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Year</strong></td>
+                            <td id="compare-year-0"></td>
+                            <td id="compare-year-1"></td>
+                            <td id="compare-year-2"></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Pages</strong></td>
+                            <td id="compare-pages-0"></td>
+                            <td id="compare-pages-1"></td>
+                            <td id="compare-pages-2"></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Editions</strong></td>
+                            <td id="compare-editions-0"></td>
+                            <td id="compare-editions-1"></td>
+                            <td id="compare-editions-2"></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Subjects</strong></td>
+                            <td id="compare-subjects-0"></td>
+                            <td id="compare-subjects-1"></td>
+                            <td id="compare-subjects-2"></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Publisher</strong></td>
+                            <td id="compare-publisher-0"></td>
+                            <td id="compare-publisher-1"></td>
+                            <td id="compare-publisher-2"></td>
+                        </tr>
+                        <tr>
+                            <td><strong>ISBN</strong></td>
+                            <td id="compare-isbn-0"></td>
+                            <td id="compare-isbn-1"></td>
+                            <td id="compare-isbn-2"></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Files -->
+    <script src="js/api.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/filters.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
+""

@@ -1,0 +1,6 @@
+<svg width="300" height="400" xmlns="http://www.w3.org/2000/svg">
+  <rect width="300" height="400" fill="#e0e0e0"/>
+  <text x="150" y="180" font-family="Arial, sans-serif" font-size="20" fill="#666" text-anchor="middle">No Cover</text>
+  <text x="150" y="210" font-family="Arial, sans-serif" font-size="20" fill="#666" text-anchor="middle">Available</text>
+  <rect x="100" y="150" width="100" height="120" fill="none" stroke="#999" stroke-width="2"/>
+</svg>
